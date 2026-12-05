@@ -5,44 +5,59 @@ class Customer:
         self.email = email
         self.city = city
 
-    def label(self):
-        return "Kund"
+    @property
+    def mail(self):
+        return self._email
 
-    def __str__(self):
-        return f"{self.label()}: {self.name} ({self.city})"
+    @email.setter
+    def mail (self, value):
+        if not value or value.count("@") !=1 or value.startswith("@") or value.endswith("@"):
+            raise ValueError(f"Ogiltig Email: {value}. Försök igen")
+        self._email = value
+
+    def label(self):
+        return "kund"
+
+    def to_dict(self):
+        return {
+            "customer_type": self.label(),
+            "customer_id": self.customer_id(),
+            "name": self.name(),
+            "email": self.email(), 
+            "city": self.city(), 
+            "personal_number": "",
+            "organisation_number": "",
+        }
+    
+    def __str__ (self):
+        return f"{self.customer_id} {self.name} {self.city} {self.email} [{self.label()}]"
+
 
 class PrivateCustomer(Customer):
-    def __init__(self, customer_id, name, email, city, personal_id):
-        super().__init__(customer_id, name, email, city)
-        self.personal_id = personal_id
+    def __init__(self, customer_id, name, email, city, personal_number):
+        super().__init__(customer_id, name, email, city)    
+        self.personal_number = personal_number
 
     def label(self):
-        return "Privatkund"
+        return "Privat"
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["Personal Number"] = self.personal_number
+        return data
 
 class CompanyCustomer(Customer):
-    def __init__(self, customer_id, name, email, city, org_number):
+    def __init__(self, customer_id, name, email, city, organisation_number):
         super().__init__(customer_id, name, email, city)
-        self.org_number = org_number
+        self.organisation_number = organisation_number
 
     def label(self):
-        return "Företagskund"
+        return "Företag"    
 
-maja = PrivateCustomer("C41902", "Maja Lindqvist", "maja.lindqvist@mail.se", "Malmö", "19920415-2842")
-oskar = PrivateCustomer("C73215", "Oskar Bergström", "oskar.b@example.com", "Uppsala", "19881103-4191")
-nadia = PrivateCustomer("C19488", "Nadia Al-Mansoor", "nadia.almansoor@mail.io", "Västerås", "19950722-6520")
-hugo = PrivateCustomer("C64821", "Hugo Nyström", "hugo.nystrom@mail.com", "Örebro", "19830219-1075")
-ebba = PrivateCustomer("C82049", "Ebba Ekström", "ebba@ekstrom.org", "Helsingborg", "19990930-8364")
-
-nordvik = CompanyCustomer("C51204", "Nordvik Logistik AB", "kontakt@nordviklogistik.se", "Göteborg", "556842-1920")
-solberg = CompanyCustomer("C28941", "Solberg Arkitektur", "hello@solbergarkitektur.se", "Stockholm", "559104-7731")
-kronholm = CompanyCustomer("C90417", "Kronholm Energi AB", "info@kronholmenergi.se", "Luleå", "556719-4082")
-dalen = CompanyCustomer("C67352", "Dalen Bryggeri & Co", "order@dalenbryggeri.se", "Falun", "969745-3109")
-skandia = CompanyCustomer("C14890", "Skandia Medtech AB", "team@skandiamedtech.io", "Uppsala", "559283-6415")
-
-customers = [
-    maja, oskar, nadia, hugo, ebba,
-    nordvik, solberg, kronholm, dalen, skandia,
-]
-
-for customer in customers:
-    print(customer)
+    def to_dict(self):
+        data = super().to_dict() 
+        data["Org_Nummber"] = self.organisation_number
+        return data
+ 
+    
+ 
