@@ -1,18 +1,18 @@
 class Customer:
     def __init__(self, customer_id, name, email, city):
         self.customer_id = customer_id
-        self.name = name
+        self.name = name.strip()
         self.email = email
         self.city = city
 
     @property
-    def mail(self):
+    def email(self):
         return self._email
 
-    @ email.setter
-    def email (self, value):
-        if not value or value.count("@") !=1 or value.startswith("@") or value.endswith("@"):
-            raise ValueError(f"Ogiltig Email: {value}. Försök igen")
+    @email.setter
+    def email(self, value):
+        if not value or value.count("@") != 1 or value.startswith("@") or value.endswith("@"):
+            raise ValueError(f"Ogiltig e-post: {value}")
         self._email = value
 
     def label(self):
