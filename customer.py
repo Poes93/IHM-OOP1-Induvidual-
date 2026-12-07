@@ -9,8 +9,8 @@ class Customer:
     def mail(self):
         return self._email
 
-    @email.setter
-    def mail (self, value):
+    @ email.setter
+    def email (self, value):
         if not value or value.count("@") !=1 or value.startswith("@") or value.endswith("@"):
             raise ValueError(f"Ogiltig Email: {value}. Försök igen")
         self._email = value
