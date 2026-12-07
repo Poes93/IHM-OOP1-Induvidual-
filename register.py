@@ -2,7 +2,7 @@ import csv
 import json
 from customer import PrivateCustomer, CompanyCustomer
 
-COLUMNS = ["customer_type", "customer_id", "name", "email", "city", "personal_id", "org_number"]
+COLUMNS = ["customer_type", "customer_id", "name", "email", "city", "personal_number", "organisation_number"]
 
 class DuplicateCustomerError(Exception):
     pass
