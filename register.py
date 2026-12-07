@@ -1,3 +1,5 @@
+import csv
+import json
 from customer import PrivateCustomer, CompanyCustomer
 
 COLUMNS = ["customer_type", "customer_id", "name", "email", "city", "personal_id", "org_number"]
@@ -49,6 +51,7 @@ class CustomerRegister:
         return result
 
     def load_rows(self, rows):
+        """Läser in kunder. Ogiltiga rader hoppas över med ett felmeddelande."""
         self.customers = []
         for number, row in enumerate(rows, start=1):
             try:
@@ -74,6 +77,7 @@ class CustomerRegister:
     def load_json(self, filename):
         with open(filename, "r", encoding="utf-8") as file:
             self.load_rows(json.load(file))
+
     
     
 
