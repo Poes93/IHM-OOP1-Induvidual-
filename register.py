@@ -51,7 +51,6 @@ class CustomerRegister:
         return result
 
     def load_rows(self, rows):
-        """Läser in kunder. Ogiltiga rader hoppas över med ett felmeddelande."""
         self.customers = []
         for number, row in enumerate(rows, start=1):
             try:
@@ -72,7 +71,7 @@ class CustomerRegister:
 
     def save_json(self, filename):
         with open(filename, "w", encoding="utf-8") as file:
-            json.dump([c.to_dict() for c in self.customers], file, ensure_ascii=False, indent=2)
+            json.dump([c.to_dict() for c in self.customers], file)
 
     def load_json(self, filename):
         with open(filename, "r", encoding="utf-8") as file:
