@@ -8,7 +8,7 @@ def show(customers):
         print(customer)
 
 def add_client(register):
-    customer_type = input("P/F")
+    customer_type = input("P / F: ")
     customer_id = input("Kund-ID: ")
     name = input("Namn: ")
     email = input("Email: ")
@@ -78,5 +78,5 @@ while True:
         list_menu(register)
     elif menu_choice == "4":
         file_menu(register)
-    elif menu_choice == "0":
+    elif menu_choice == "5":
         break

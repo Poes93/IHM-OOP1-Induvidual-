@@ -21,10 +21,10 @@ class Customer:
     def to_dict(self):
         return {
             "customer_type": self.label(),
-            "customer_id": self.customer_id(),
-            "name": self.name(),
-            "email": self.email(), 
-            "city": self.city(), 
+            "customer_id": self.customer_id,
+            "name": self.name,
+            "email": self.email,
+            "city": self.city,
             "personal_number": "",
             "organisation_number": "",
         }
