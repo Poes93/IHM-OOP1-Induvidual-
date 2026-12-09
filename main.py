@@ -1,8 +1,8 @@
 from customer import PrivateCustomer, CompanyCustomer
 from register import DuplicateCustomerError, CustomerRegister
 
-def show(customer):
-    if not in customers:
+def show(customers):
+    if not customers:
         print("Inga kunder finns")
     for customer in customers:
         print(customer)
@@ -18,7 +18,7 @@ def add_client(register):
     try:
         if customer_type == "P":
             register.add(PrivateCustomer(customer_id, name, email, city, number))
-        elif customer_type == "F";
+        elif customer_type == "F":
             register.add(CompanyCustomer(customer_id, name, email, city, number))
         else:
             print("Välj P för Privat eller F för Företag")
@@ -27,10 +27,40 @@ def add_client(register):
 
 def delete_client(register):
     customer_id = input("ID: ")
-    if not register.remove(customer_id)
+    if not register.remove(customer_id):
         print("Ingen kund med det ID:t")
 
+def list_menu(register):
+    print("1: Lista   2: Sök   3: Filtrera")
+    choice = input("Tryck: ")
+    if choice == "1":
+        show(register.customers)
+    elif choice == "2":
+        show(register.search(input("Namn: ")))
+    elif choice == "3":
+        city = input("Stad: ")
+        customer_type = input("Privat eller företag: ")
+        show(register.filter(city, customer_type))
 
+def file_menu(register):
+    print("1. Exportera CSV  2. Importera CSV  3. Exportera JSON  4. Importera JSON")
+    choice = input("Enter: ")
+    try:
+        if choice == "1":
+            register.save_csv("customers.csv")
+        elif choice == "2":
+            register.load_csv("customers.csv")
+        elif choice == "3":
+            register.save_json("customers.json")
+        elif choice == "4":
+            register.load_json("customers.json")
+        print("Klart.")
+    except FileNotFoundError:
+        print("Filen finns inte.")
+    except (OSError, ValueError) as error:
+        print(error)        
+
+register = CustomerRegister()
 
 while True:
     print("1: Lägg till")
@@ -45,9 +75,8 @@ while True:
     elif menu_choice == "2":
         delete_client(register)
     elif menu_choice == "3":
-        # lägg till en list meny här samt jag ska göra en funktion 
+        list_menu(register)
     elif menu_choice == "4":
-        # lägg till en fil meny med import och export val
-    elif menu_choice == "5":
+        file_menu(register)
+    elif menu_choice == "0":
         break
-    
