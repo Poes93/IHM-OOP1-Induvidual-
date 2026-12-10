@@ -1,19 +1,28 @@
 import csv
 import json
+import os
 from customer import PrivateCustomer, CompanyCustomer
 
-COLUMNS = ["customer_type", "customer_id", "name", "email", "city", "personal_number", "organisation_number"]
+COLUMNS = ["customer_type", "customer_id", "name", "email", "city", "personal_id", "org_number"]
 
 class DuplicateCustomerError(Exception):
     pass
 
 def create_customer(row):
-    if row ["customer type"] == "privat":
-        return PrivateCustomer(row["Customer_id"], row["name"], row["email"], row["city"], row["personal_number"])
-    elif row ["customer type"] == "företag":
-        return CompanyCustomer(row["Customer_id"], row["name"], row["email"], row["city"], row["organisation_number"])
+    customer_type = row["customer_type"].strip().lower()
+    if customer_type == "privat":
+        return PrivateCustomer(row["customer_id"], row["name"], row["email"], row["city"], row["personal_id"])
+    elif customer_type == "företag":
+        return CompanyCustomer(row["customer_id"], row["name"], row["email"], row["city"], row["org_number"])
     else:
-        raise ValueError(f"Okänd kundtyp: {row['customer_type']}")
+        raise ValueError(f"Okänd kundtyp: {customer_type}")
+
+def write_atomic(filename, write_fn):
+    # Write to a temp file first, so a failed export never truncates the old file.
+    tmp = filename + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="") as file:
+        write_fn(file)
+    os.replace(tmp, filename)
 
 class CustomerRegister:
     def __init__(self):
@@ -51,33 +60,34 @@ class CustomerRegister:
         return result
 
     def load_rows(self, rows):
-        self.customers = []
+        # Build the new list first; the current register is replaced only at the end.
+        new_register = CustomerRegister()
+        errors = 0
         for number, row in enumerate(rows, start=1):
             try:
-                self.add(create_customer(row))
+                new_register.add(create_customer(row))
             except (ValueError, KeyError, DuplicateCustomerError) as error:
+                errors += 1
                 print(f"Ogiltig rad {number}: {error}")
+        self.customers = new_register.customers
+        return len(self.customers), errors
 
     def save_csv(self, filename):
-        with open(filename, "w", encoding="utf-8", newline="") as file:
+        rows = [c.to_dict() for c in self.customers]
+        def write(file):
             writer = csv.DictWriter(file, fieldnames=COLUMNS)
             writer.writeheader()
-            for customer in self.customers:
-                writer.writerow(customer.to_dict())
+            writer.writerows(rows)
+        write_atomic(filename, write)
 
     def load_csv(self, filename):
-        with open(filename, "r", encoding="utf-8", newline="") as file:
-            self.load_rows(csv.DictReader(file))
+        with open(filename, "r", encoding="utf-8-sig", newline="") as file:
+            return self.load_rows(csv.DictReader(file))
 
     def save_json(self, filename):
-        with open(filename, "w", encoding="utf-8") as file:
-            json.dump([c.to_dict() for c in self.customers], file)
+        rows = [c.to_dict() for c in self.customers]
+        write_atomic(filename, lambda file: json.dump(rows, file, ensure_ascii=False, indent=2))
 
     def load_json(self, filename):
         with open(filename, "r", encoding="utf-8") as file:
-            self.load_rows(json.load(file))
-
-    
-    
-
-    
+            return self.load_rows(json.load(file))

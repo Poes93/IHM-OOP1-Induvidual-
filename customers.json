@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "customer_type": "privat",
+    "customer_id": "C41902",
+    "name": "Maja Lindqvist",
+    "email": "maja.lindqvist@mail.se",
+    "city": "Malmö",
+    "personal_id": "19920415-2842",
+    "org_number": ""
+  },
+  {
+    "customer_type": "privat",
+    "customer_id": "C73215",
+    "name": "Oskar Bergström",
+    "email": "oskar.b@example.com",
+    "city": "Uppsala",
+    "personal_id": "19881103-4191",
+    "org_number": ""
+  },
+  {
+    "customer_type": "privat",
+    "customer_id": "C19488",
+    "name": "Nadia Al-Mansoor",
+    "email": "nadia.almansoor@mail.io",
+    "city": "Västerås",
+    "personal_id": "19950722-6520",
+    "org_number": ""
+  },
+  {
+    "customer_type": "privat",
+    "customer_id": "C64821",
+    "name": "Hugo Nyström",
+    "email": "hugo.nystrom@mail.com",
+    "city": "Örebro",
+    "personal_id": "19830219-1075",
+    "org_number": ""
+  },
+  {
+    "customer_type": "privat",
+    "customer_id": "C82049",
+    "name": "Ebba Ekström",
+    "email": "ebba@ekstrom.org",
+    "city": "Helsingborg",
+    "personal_id": "19990930-8364",
+    "org_number": ""
+  },
+  {
+    "customer_type": "företag",
+    "customer_id": "C51204",
+    "name": "Nordvik Logistik AB",
+    "email": "kontakt@nordviklogistik.se",
+    "city": "Göteborg",
+    "personal_id": "",
+    "org_number": "556842-1920"
+  },
+  {
+    "customer_type": "företag",
+    "customer_id": "C28941",
+    "name": "Solberg Arkitektur",
+    "email": "hello@solbergarkitektur.se",
+    "city": "Stockholm",
+    "personal_id": "",
+    "org_number": "559104-7731"
+  },
+  {
+    "customer_type": "företag",
+    "customer_id": "C90417",
+    "name": "Kronholm Energi AB",
+    "email": "info@kronholmenergi.se",
+    "city": "Luleå",
+    "personal_id": "",
+    "org_number": "556719-4082"
+  },
+  {
+    "customer_type": "företag",
+    "customer_id": "C67352",
+    "name": "Dalen Bryggeri & Co",
+    "email": "order@dalenbryggeri.se",
+    "city": "Falun",
+    "personal_id": "",
+    "org_number": "969745-3109"
+  },
+  {
+    "customer_type": "företag",
+    "customer_id": "C14890",
+    "name": "Skandia Medtech AB",
+    "email": "team@skandiamedtech.io",
+    "city": "Uppsala",
+    "personal_id": "",
+    "org_number": "559283-6415"
+  }
+]

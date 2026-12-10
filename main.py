@@ -1,3 +1,4 @@
+import os
 from customer import PrivateCustomer, CompanyCustomer
 from register import DuplicateCustomerError, CustomerRegister
 
@@ -42,23 +43,32 @@ def list_menu(register):
         customer_type = input("Privat eller företag: ")
         show(register.filter(city, customer_type))
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_FILE = os.path.join(BASE_DIR, "customers.csv")
+JSON_FILE = os.path.join(BASE_DIR, "customers.json")
+
 def file_menu(register):
     print("1. Exportera CSV  2. Importera CSV  3. Exportera JSON  4. Importera JSON")
     choice = input("Enter: ")
     try:
         if choice == "1":
-            register.save_csv("customers.csv")
+            register.save_csv(CSV_FILE)
+            print("Klart.")
         elif choice == "2":
-            register.load_csv("customers.csv")
+            imported, errors = register.load_csv(CSV_FILE)
+            print(f"Importerade {imported} kunder, {errors} ogiltiga rader.")
         elif choice == "3":
-            register.save_json("customers.json")
+            register.save_json(JSON_FILE)
+            print("Klart.")
         elif choice == "4":
-            register.load_json("customers.json")
-        print("Klart.")
+            imported, errors = register.load_json(JSON_FILE)
+            print(f"Importerade {imported} kunder, {errors} ogiltiga rader.")
+        else:
+            print("Välj 1-4.")
     except FileNotFoundError:
         print("Filen finns inte.")
     except (OSError, ValueError) as error:
-        print(error)        
+        print("Fel:", error)
 
 register = CustomerRegister()
 

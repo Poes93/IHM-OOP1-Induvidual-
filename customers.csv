@@ -1,1 +1,11 @@
-customer_type,customer_id,name,email,city,personal_number,organisation_number
+customer_type,customer_id,name,email,city,personal_id,org_number
+privat,C41902,Maja Lindqvist,maja.lindqvist@mail.se,Malmö,19920415-2842,
+privat,C73215,Oskar Bergström,oskar.b@example.com,Uppsala,19881103-4191,
+privat,C19488,Nadia Al-Mansoor,nadia.almansoor@mail.io,Västerås,19950722-6520,
+privat,C64821,Hugo Nyström,hugo.nystrom@mail.com,Örebro,19830219-1075,
+privat,C82049,Ebba Ekström,ebba@ekstrom.org,Helsingborg,19990930-8364,
+företag,C51204,Nordvik Logistik AB,kontakt@nordviklogistik.se,Göteborg,,556842-1920
+företag,C28941,Solberg Arkitektur,hello@solbergarkitektur.se,Stockholm,,559104-7731
+företag,C90417,Kronholm Energi AB,info@kronholmenergi.se,Luleå,,556719-4082
+företag,C67352,Dalen Bryggeri & Co,order@dalenbryggeri.se,Falun,,969745-3109
+företag,C14890,Skandia Medtech AB,team@skandiamedtech.io,Uppsala,,559283-6415
