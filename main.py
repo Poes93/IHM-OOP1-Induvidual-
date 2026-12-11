@@ -36,6 +36,7 @@ def list_menu(register):
     choice = input("Tryck: ")
     if choice == "1":
         show(register.customers)
+        print()
     elif choice == "2":
         show(register.search(input("Namn: ")))
     elif choice == "3":
@@ -72,6 +73,12 @@ def file_menu(register):
 
 register = CustomerRegister()
 
+try:
+    imported, errors = register.load_csv(CSV_FILE)
+    print(f"Läste in {imported} kunder från customers.csv.")
+except FileNotFoundError:
+    print("Ingen customers.csv hittades, startar med tomt register.")
+
 while True:
     print("1: Lägg till")
     print("2: Ta bort")
@@ -90,3 +97,10 @@ while True:
         file_menu(register)
     elif menu_choice == "5":
         break
+
+
+
+
+
+    # Directly load CSV as default on start
+    # Save CSV

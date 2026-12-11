@@ -1,6 +1,5 @@
 import csv
 import json
-import os
 from customer import PrivateCustomer, CompanyCustomer
 
 COLUMNS = ["customer_type", "customer_id", "name", "email", "city", "personal_id", "org_number"]
@@ -16,13 +15,6 @@ def create_customer(row):
         return CompanyCustomer(row["customer_id"], row["name"], row["email"], row["city"], row["org_number"])
     else:
         raise ValueError(f"Okänd kundtyp: {customer_type}")
-
-def write_atomic(filename, write_fn):
-    # Write to a temp file first, so a failed export never truncates the old file.
-    tmp = filename + ".tmp"
-    with open(tmp, "w", encoding="utf-8", newline="") as file:
-        write_fn(file)
-    os.replace(tmp, filename)
 
 class CustomerRegister:
     def __init__(self):
@@ -74,19 +66,19 @@ class CustomerRegister:
 
     def save_csv(self, filename):
         rows = [c.to_dict() for c in self.customers]
-        def write(file):
+        with open(filename, "w", encoding="utf-8", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=COLUMNS)
             writer.writeheader()
             writer.writerows(rows)
-        write_atomic(filename, write)
 
     def load_csv(self, filename):
-        with open(filename, "r", encoding="utf-8-sig", newline="") as file:
+        with open(filename, "r", encoding="utf-8", newline="") as file:
             return self.load_rows(csv.DictReader(file))
 
     def save_json(self, filename):
         rows = [c.to_dict() for c in self.customers]
-        write_atomic(filename, lambda file: json.dump(rows, file, ensure_ascii=False, indent=2))
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(rows, file, ensure_ascii=False, indent=2)
 
     def load_json(self, filename):
         with open(filename, "r", encoding="utf-8") as file:
